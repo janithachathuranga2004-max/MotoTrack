@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MotoTrack is a smart motorcycle spare parts inventory and sales management application.">
+  <meta name="theme-color" content="#101a2e">
+  <title>MotoTrack | Spare Parts Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="MotoTrack home">
+      <span class="brand-mark">M</span><span><strong>MotoTrack</strong><small>SHOP MANAGEMENT</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-list">
+      <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+      <button class="nav-link" data-page="inventory"><span class="nav-icon">▤</span>Inventory</button>
+      <button class="nav-link" data-page="sales"><span class="nav-icon">↗</span>Sales</button>
+      <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="shop-mini"><span class="shop-avatar">🏍</span><span><b>MotoTrack Shop</b><small>Administrator account</small></span></div>
+      <small class="copyright">© 2026 MotoTrack</small>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="topbar-title"><span class="eyebrow">MOTORCYCLE SPARE PARTS</span><h1 id="pageHeading">Dashboard</h1></div>
+      <div class="topbar-actions"><span class="live-indicator"><i></i> Local workspace</span><div class="user-avatar">AD</div><div class="user-meta"><b>Administrator</b><small>Shop manager</small></div></div>
+    </header>
+
+    <section class="page active-page" id="page-dashboard">
+      <div class="page-intro"><div><h2>Good day, Admin <span>✦</span></h2><p>Here’s what’s happening in your shop today.</p></div><div class="today-chip" id="todayDate"></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>Total products</span><span class="stat-icon icon-blue">▤</span></div><strong id="statProducts">0</strong><small>Unique items in inventory</small></article>
+        <article class="stat-card"><div class="stat-head"><span>Inventory value</span><span class="stat-icon icon-green">₨</span></div><strong id="statValue">Rs. 0</strong><small>Based on current stock</small></article>
+        <article class="stat-card"><div class="stat-head"><span>Sales recorded</span><span class="stat-icon icon-purple">↗</span></div><strong id="statSales">0</strong><small>Completed transactions</small></article>
+        <article class="stat-card"><div class="stat-head"><span>Low stock items</span><span class="stat-icon icon-orange">!</span></div><strong id="statLow">0</strong><small>At or below reorder level</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Recent inventory</h3><p>Your latest products</p></div><button class="button button-quiet" data-goto="inventory">View inventory <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>UNIT PRICE</th><th>STOCK</th></tr></thead><tbody id="recentProducts"></tbody></table></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Stock attention</h3><p>Items that may need a reorder</p></div><span class="count-pill" id="alertCount">0 alerts</span></div>
+          <div class="alert-list" id="stockAlerts"></div>
+        </article>
+      </div>
+      <article class="panel quick-panel"><div><h3>Quick actions</h3><p>Keep your shop moving.</p></div><div class="quick-actions"><button class="quick-action" data-action="add-product"><span>＋</span><b>Add a product</b><small>Update your inventory</small></button><button class="quick-action" data-action="record-sale"><span>↗</span><b>Record a sale</b><small>Register a transaction</small></button><button class="quick-action" data-goto="reports"><span>▥</span><b>View reports</b><small>Review shop activity</small></button></div></article>
+    </section>
+
+    <section class="page" id="page-inventory">
+      <div class="page-intro"><div><h2>Inventory</h2><p>Manage your motorcycle spare parts and stock levels.</p></div><button class="button button-primary" id="addProductBtn">＋ Add product</button></div>
+      <article class="panel">
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Search product or SKU..."></label><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select><select id="stockFilter" aria-label="Filter by stock"><option value="">All stock levels</option><option value="low">Low stock</option><option value="available">In stock</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>PRODUCT / SKU</th><th>CATEGORY</th><th>PRICE</th><th>QUANTITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+        <div class="table-foot" id="inventorySummary"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-sales">
+      <div class="page-intro"><div><h2>Sales</h2><p>Record sales and automatically update your stock.</p></div><button class="button button-primary" id="newSaleBtn">＋ Record sale</button></div>
+      <div class="stats-grid sales-stats"><article class="stat-card"><div class="stat-head"><span>Total revenue</span><span class="stat-icon icon-green">₨</span></div><strong id="salesRevenue">Rs. 0</strong><small>All recorded sales</small></article><article class="stat-card"><div class="stat-head"><span>Transactions</span><span class="stat-icon icon-blue">↗</span></div><strong id="salesCount">0</strong><small>Sales entries</small></article></div>
+      <article class="panel"><div class="panel-heading"><div><h3>Sales history</h3><p>Most recent transactions first</p></div></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>PRODUCT</th><th>QUANTITY</th><th>UNIT PRICE</th><th>TOTAL</th></tr></thead><tbody id="salesTable"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="page-intro"><div><h2>Reports & insights</h2><p>A quick summary of your inventory and sales performance.</p></div><button class="button button-secondary" id="exportBtn">↓ Export inventory CSV</button></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-head"><span>Inventory units</span><span class="stat-icon icon-blue">▤</span></div><strong id="reportUnits">0</strong><small>Total quantity across products</small></article><article class="stat-card"><div class="stat-head"><span>Inventory value</span><span class="stat-icon icon-green">₨</span></div><strong id="reportValue">Rs. 0</strong><small>Current stock value</small></article><article class="stat-card"><div class="stat-head"><span>Sales revenue</span><span class="stat-icon icon-purple">↗</span></div><strong id="reportRevenue">Rs. 0</strong><small>Recorded sales total</small></article><article class="stat-card"><div class="stat-head"><span>Categories</span><span class="stat-icon icon-orange">◫</span></div><strong id="reportCategories">0</strong><small>Categories represented</small></article></div>
+      <div class="reports-grid"><article class="panel"><div class="panel-heading"><div><h3>Stock by category</h3><p>Number of units currently available</p></div></div><div id="categoryBreakdown" class="category-breakdown"></div></article><article class="panel"><div class="panel-heading"><div><h3>Inventory health</h3><p>Current stock status</p></div></div><div id="inventoryHealth" class="health-summary"></div></article></div>
+    </section>
+    <footer class="app-footer">MotoTrack <span>·</span> Smart Motorcycle Spare Parts Management <span>·</span> Portfolio project</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="productModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><div class="modal-heading"><div><span class="eyebrow">INVENTORY MANAGEMENT</span><h2 id="productModalTitle">Add new product</h2></div><button class="close-button" data-close="productModal" aria-label="Close">×</button></div>
+<form id="productForm"><input type="hidden" id="productId"><div class="form-grid">
+<label>Product name<input id="productName" required maxlength="60" placeholder="e.g. Front brake pad"></label>
+<label>SKU / Part number<input id="productSku" required maxlength="24" placeholder="e.g. BRK-001"></label>
+<label>Category<select id="productCategory" required><option value="">Select category</option><option>Engine</option><option>Brakes</option><option>Electrical</option><option>Transmission</option><option>Tyres & Wheels</option><option>Accessories</option><option>Other</option></select></label>
+<label>Unit price (Rs.)<input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="2500"></label>
+<label>Quantity<input id="productQuantity" type="number" min="0" step="1" required placeholder="20"></label>
+<label>Reorder level<input id="productReorder" type="number" min="0" step="1" value="5" required></label>
+</div><div class="form-actions"><button type="button" class="button button-secondary" data-close="productModal">Cancel</button><button type="submit" class="button button-primary">Save product</button></div></form></div></div>
+
+<div class="modal-backdrop" id="saleModal" aria-hidden="true"><div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="saleModalTitle"><div class="modal-heading"><div><span class="eyebrow">SALES MANAGEMENT</span><h2 id="saleModalTitle">Record a sale</h2></div><button class="close-button" data-close="saleModal" aria-label="Close">×</button></div>
+<form id="saleForm"><label>Product<select id="saleProduct" required><option value="">Choose a product</option></select></label><label>Quantity sold<input id="saleQuantity" type="number" min="1" step="1" required value="1"></label><div class="sale-preview" id="salePreview">Select a product to see the total.</div><div class="form-actions"><button type="button" class="button button-secondary" data-close="saleModal">Cancel</button><button type="submit" class="button button-primary">Complete sale</button></div></form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
